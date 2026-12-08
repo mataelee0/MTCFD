@@ -1,6 +1,5 @@
 EXE_INC = \
-    -I/home/vnvnr09/laserbeamFoam/2.250801_ver/src/laserHeatSource/lnInclude \
-    -I../../../src/laserHeatSource/lnInclude \
+    -I$(HOME)/LaserbeamFoam/src/laserHeatSource/lnInclude \
     -IincompressibleInterPhaseTransportModel/lnInclude \
 	-ItemperatureDependentViscosity/lnInclude \
     -I$(LIB_SRC)/physicalProperties/lnInclude \
