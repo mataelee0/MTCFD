@@ -132,25 +132,27 @@ git clone https://github.com/mataelee0/MTCFD.git
 cd MTCFD/solver
 ```
 
-### 2. Configure the library path
+### 2. Configure the library path (Optional)
 
-Before compilation, specify the include path to the
-`laserHeatSource` library in `Make/options`.
+By default, MTCFD assumes that laserbeamFoam is installed
+in `~/LaserbeamFoam`.
 
-Replace the existing absolute path to
-`laserHeatSource/lnInclude` in the `EXE_INC` entry
-with the path to your local laserbeamFoam installation.
+If you followed the installation instructions above,
+no modification is required.
 
-For example:
+If laserbeamFoam is installed in a different directory,
+update the following include path in `Make/options`:
 
 ```makefile
 -I$(HOME)/LaserbeamFoam/src/laserHeatSource/lnInclude \
 ```
 
-The path should be adjusted according to your installation
-directory.
+Adjust the path according to your local installation directory.
 
 ### 3. Compile the solver
+
+Make sure that the OpenFOAM-10 environment is loaded
+and laserbeamFoam has been successfully compiled.
 
 ```bash
 ./Allwmake
@@ -174,6 +176,8 @@ laserbeamFoam
 
 Note that MTCFD currently uses the same executable name
 as the original laserbeamFoam solver.
+Compiling MTCFD may overwrite the original solver executable
+if both use the same output directory.
 
 
 
