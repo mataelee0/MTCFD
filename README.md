@@ -14,6 +14,7 @@ keyhole depth in metal additive manufacturing.
 
 
 
+
 ## Requirements
 
 The following software is required to compile and run MTCFD:
@@ -27,24 +28,52 @@ The following software is required to compile and run MTCFD:
 
 ### 1. Install OpenFOAM-10
 
-Follow the official installation guide according to your
-Linux distribution.
+Choose one of the following installation methods depending
+on your Linux distribution.
 
-- Package installation (supported Ubuntu versions):
-  https://openfoam.org/download/10-ubuntu/
+#### A. Package installation (Recommended)
 
-- Source code installation:
-  https://openfoam.org/download/10-source/
+For supported Ubuntu versions, follow the official
+installation guide:
 
-Package installation is recommended for supported Ubuntu
-versions. For other Linux distributions, compilation from
-source may be required.
+https://openfoam.org/download/10-ubuntu/
 
-Additional compatibility adjustments may be necessary
+After installation, load the OpenFOAM environment:
+
+```bash
+source /opt/openfoam10/etc/bashrc
+```
+
+#### B. Source code installation
+
+If precompiled packages are unavailable, OpenFOAM-10
+may be compiled from source.
+
+Create an installation directory:
+
+```bash
+mkdir -p ~/OpenFOAM
+cd ~/OpenFOAM
+```
+
+Follow the official source installation guide to download,
+configure, and compile OpenFOAM-10 and ThirdParty-10:
+
+https://openfoam.org/download/10-source/
+
+Additional compatibility adjustments may be required
 on newer Linux distributions.
 
-After installation, load the OpenFOAM environment and
-verify the installation:
+After installation, load the OpenFOAM environment:
+
+```bash
+source ~/OpenFOAM/OpenFOAM-10/etc/bashrc
+```
+
+#### Verify the installation
+
+Make sure that OpenFOAM-10 and OpenMPI are available
+before proceeding to the next step.
 
 ```bash
 echo $WM_PROJECT_VERSION
@@ -52,8 +81,8 @@ mpirun --version
 blockMesh -help
 ```
 
-Make sure that OpenFOAM version 10 is loaded before
-proceeding to the next step.
+The OpenFOAM version should be 10.
+
 
 ### 2. Install laserbeamFoam
 
