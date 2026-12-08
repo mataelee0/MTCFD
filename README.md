@@ -212,5 +212,5 @@ Serial execution:
    laserbeamFoam
 Parallel execution (example using 32 processors):
 ```bash
-mpirun -np 32 laserbeamFoam -parallel >& log
+mpirun -np 4 laserbeamFoam -parallel >& log
 ```
