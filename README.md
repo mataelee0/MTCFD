@@ -109,7 +109,7 @@ Clone the OpenFOAM-10-compatible branch:
 
 ```bash
 cd ~
-git clone -b Openfoam_org_main https://github.com/laserbeamfoam/LaserbeamFoam.git
+git clone -b OpenFoam_Org_main https://github.com/laserbeamfoam/LaserbeamFoam.git
 cd LaserbeamFoam
 ```
 
