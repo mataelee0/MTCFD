@@ -26,7 +26,28 @@ The following software is required to compile and run MTCFD:
 
 ## Installation
 
-### 1. Install OpenFOAM-10
+### 1. Install OpenMPI
+
+OpenMPI is required for parallel simulations.
+
+Check whether OpenMPI is already installed:
+
+```bash
+mpirun --version
+```
+
+If OpenMPI is not installed, install it using the following
+commands on Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install -y openmpi-bin libopenmpi-dev
+```
+
+For other Linux distributions, follow the installation
+procedure appropriate for your system.
+
+### 2. Install OpenFOAM-10
 
 Choose one of the following installation methods depending
 on your Linux distribution.
@@ -46,9 +67,6 @@ source /opt/openfoam10/etc/bashrc
 
 #### B. Source code installation
 
-If precompiled packages are unavailable, OpenFOAM-10
-may be compiled from source.
-
 Create an installation directory:
 
 ```bash
@@ -56,8 +74,7 @@ mkdir -p ~/OpenFOAM
 cd ~/OpenFOAM
 ```
 
-Follow the official source installation guide to download,
-configure, and compile OpenFOAM-10 and ThirdParty-10:
+Follow the official source installation guide:
 
 https://openfoam.org/download/10-source/
 
@@ -72,16 +89,14 @@ source ~/OpenFOAM/OpenFOAM-10/etc/bashrc
 
 #### Verify the installation
 
-Make sure that OpenFOAM-10 and OpenMPI are available
-before proceeding to the next step.
-
 ```bash
 echo $WM_PROJECT_VERSION
 mpirun --version
 blockMesh -help
 ```
 
-The OpenFOAM version should be 10.
+Make sure that OpenFOAM version 10 is loaded before
+proceeding to the next step.
 
 
 ### 2. Install laserbeamFoam
