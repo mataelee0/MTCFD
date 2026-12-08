@@ -26,28 +26,62 @@ The following software is required to compile and run MTCFD:
 
 ## Installation
 
-### 1. Install OpenMPI
+### 1. Install build tools and dependencies
+
+Before installing and compiling the required software,
+install the necessary build tools and development libraries.
+
+For Ubuntu, run:
+
+```bash
+sudo apt update
+
+sudo apt install -y build-essential git wget \
+    flex bison cmake \
+    zlib1g-dev \
+    libboost-system-dev libboost-thread-dev \
+    libreadline-dev libncurses-dev \
+    libscotch-dev libptscotch-dev
+```
+
+These packages include compilers, build tools, and libraries
+used for compiling OpenFOAM and its related solvers.
+
+Additional dependencies may be required depending on
+the Linux distribution and installation method.
+
+### 2. Install OpenMPI
 
 OpenMPI is required for parallel simulations.
 
 Check whether OpenMPI is already installed:
 
 ```bash
-mpirun --version
+ompi_info --version
 ```
 
-If OpenMPI is not installed, install it using the following
-commands on Ubuntu:
+If OpenMPI or its development libraries are not installed,
+run the following commands on Ubuntu:
 
 ```bash
-sudo apt update
 sudo apt install -y openmpi-bin libopenmpi-dev
 ```
+
+Verify that multiple processes can be launched:
+
+```bash
+mpirun -np 4 hostname
+```
+
+The hostname should be printed four times.
+
+MTCFD has been successfully used with OpenMPI 5.0.2.
+Other versions may also be compatible.
 
 For other Linux distributions, follow the installation
 procedure appropriate for your system.
 
-### 2. Install OpenFOAM-10
+### 3. Install OpenFOAM-10
 
 Choose one of the following installation methods depending
 on your Linux distribution.
@@ -67,6 +101,9 @@ source /opt/openfoam10/etc/bashrc
 
 #### B. Source code installation
 
+Make sure that the build tools and development libraries
+listed in Step 1 have been installed.
+
 Create an installation directory:
 
 ```bash
@@ -81,6 +118,15 @@ https://openfoam.org/download/10-source/
 Additional compatibility adjustments may be required
 on newer Linux distributions.
 
+When compiling OpenFOAM, select the number of parallel
+compilation jobs according to the available CPU and RAM.
+
+For example:
+
+```bash
+./Allwmake -j 4
+```
+
 After installation, load the OpenFOAM environment:
 
 ```bash
@@ -91,15 +137,19 @@ source ~/OpenFOAM/OpenFOAM-10/etc/bashrc
 
 ```bash
 echo $WM_PROJECT_VERSION
-mpirun --version
+ompi_info --version
+mpirun -np 4 hostname
 blockMesh -help
 ```
 
 Make sure that OpenFOAM version 10 is loaded before
 proceeding to the next step.
 
+The OpenFOAM environment must be loaded in each new
+terminal session. To load it automatically, add the
+appropriate source command to your `~/.bashrc` file.
 
-### 2. Install laserbeamFoam
+### 4. Install laserbeamFoam
 
 MTCFD is based on laserbeamFoam developed by Flint et al.
 The `laserHeatSource` library provided by laserbeamFoam
@@ -116,8 +166,11 @@ cd LaserbeamFoam
 Compile laserbeamFoam:
 
 ```bash
-./Allwmake -j
+./Allwmake -j 4
 ```
+
+Adjust the number of parallel compilation jobs according
+to the available CPU and RAM.
 
 Original repository:
 https://github.com/laserbeamfoam/LaserbeamFoam
