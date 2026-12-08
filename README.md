@@ -13,37 +13,138 @@ developed for thermo-fluid simulations and sensitivity analysis of
 keyhole depth in metal additive manufacturing.
 
 
-## Requirements
-1. OpenFOAM Foundation version 10 is required.
-   The OpenFOAM-10 source code is available at:
-   https://openfoam.org/download/10/
-2. The laserbeamFoam solver developed by Flint et al. must be installed.
 
+## Requirements
+
+The following software is required to compile and run MTCFD:
+
+- Linux (Ubuntu 22.04 LTS is recommended)
+- OpenFOAM Foundation version 10
+- OpenMPI
+- laserbeamFoam developed by Flint et al.
+
+## Installation
+
+### 1. Install OpenFOAM-10
+
+On Ubuntu, OpenFOAM-10 can be installed using the following commands:
+
+```bash
+sudo sh -c "wget -O - https://dl.openfoam.org/gpg.key > /etc/apt/trusted.gpg.d/openfoam.asc"
+sudo add-apt-repository http://dl.openfoam.org/ubuntu
+sudo apt update
+sudo apt install -y openfoam10
+```
+
+Set up the OpenFOAM environment:
+
+```bash
+source /opt/openfoam10/etc/bashrc
+```
+
+To automatically load the OpenFOAM environment in new terminals:
+
+```bash
+echo 'source /opt/openfoam10/etc/bashrc' >> ~/.bashrc
+```
+
+Verify the installation:
+
+```bash
+echo $WM_PROJECT_VERSION
+mpirun --version
+```
+
+OpenMPI is generally installed as a dependency of OpenFOAM.
+If it is not available, install it using:
+
+```bash
+sudo apt install -y openmpi-bin libopenmpi-dev
+```
+
+For other Linux distributions, installation from source may be required.
+
+Official installation guides:
+
+- Ubuntu: https://openfoam.org/download/10-ubuntu/
+- Source code: https://openfoam.org/download/10-source/
+
+### 2. Install laserbeamFoam
+
+MTCFD is based on laserbeamFoam developed by Flint et al.
+The `laserHeatSource` library provided by laserbeamFoam
+is required to compile the MTCFD solver.
+
+Clone the OpenFOAM-10-compatible branch:
+
+```bash
+cd ~
+git clone -b Openfoam_org_main https://github.com/laserbeamfoam/LaserbeamFoam.git
+cd LaserbeamFoam
+```
+
+Compile laserbeamFoam:
+
+```bash
+./Allwmake -j
+```
+
+Original repository:
+https://github.com/laserbeamfoam/LaserbeamFoam
 
 ## Solver compilation
-The solver directory contains source code for compiling the
-laserbeamFoam-based solver.
 
-Before compilation, the include path to the `laserHeatSource` library
-installed with laserbeamFoam must be specified in the solver build options.
+### 1. Download MTCFD
 
-Specifically, the path to `laserHeatSource/lnInclude` should be added
-to the `EXE_INC` entry in the `Make/options` file.
-The correct path can be identified from the local laserbeamFoam installation.
-
-1. Navigate to the solver directory:
 ```bash
-cd solver
+cd ~
+git clone https://github.com/mataelee0/MTCFD.git
+cd MTCFD/solver
 ```
-2. Compile the solver:
+
+### 2. Configure the library path
+
+Before compilation, specify the include path to the
+`laserHeatSource` library in `Make/options`.
+
+Replace the existing absolute path to
+`laserHeatSource/lnInclude` in the `EXE_INC` entry
+with the path to your local laserbeamFoam installation.
+
+For example:
+
+```makefile
+-I$(HOME)/LaserbeamFoam/src/laserHeatSource/lnInclude \
+```
+
+The path should be adjusted according to your installation
+directory.
+
+### 3. Compile the solver
+
 ```bash
 ./Allwmake
 ```
 
-After successful compilation, the solver can be executed using:
+### 4. Verify the installation
+
+After successful compilation, check the solver executable:
+
 ```bash
-   laserbeamFoam
+which laserbeamFoam
+laserbeamFoam -help
 ```
+
+The compiled solver can be executed from a simulation
+case directory using:
+
+```bash
+laserbeamFoam
+```
+
+Note that MTCFD currently uses the same executable name
+as the original laserbeamFoam solver.
+
 
 
 ## Case setup and execution
