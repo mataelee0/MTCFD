@@ -236,8 +236,7 @@ if both use the same output directory.
 
 ## Case setup and execution
 Simulation cases are provided in the following directories:
-- run_stationary
-- run_scanning
+- run
 
 Before running the simulations, appropriate thermophysical properties
 must be specified for each case.
