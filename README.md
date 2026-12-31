@@ -46,13 +46,7 @@ Keep `-np` equal to `numberOfSubdomains` in `system/decomposeParDict`. Use `tail
 
 ## 3. Analyze
 
-In `~/MTCFD/run/case01`, open `solution.foam` in ParaView to inspect the latest reconstructed fields. Plot `Tmax_K` and `absorbedPower_W` against `time_s` in `postProcessing/MTCFD.csv`. Each row represents one time step.
-
-Compare `total_netLoss_kg` (mass loss after subtracting net boundary outflow) with `total_modelEvap_kg` (predicted evaporation). To check the CSV mass balance, run the following command.
-
-```bash
-python3 /opt/MTCFD/scripts/tests/check_csv.py ~/MTCFD/run/case01/postProcessing/MTCFD.csv
-```
+In `~/MTCFD/run/case01`, open `solution.foam` in ParaView to inspect the latest reconstructed fields. Simulation data is recorded at every time step in `postProcessing/MTCFD.csv` for further analysis.
 
 ---
 
