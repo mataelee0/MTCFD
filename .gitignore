@@ -3,6 +3,7 @@
 /bin/
 /lib/
 /logs/
+/src/OpenFOAM-10/.build
 /src/OpenFOAM-10/platforms/
 /src/OpenFOAM-10/wmake/platforms/
 **/lnInclude/
