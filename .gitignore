@@ -1,0 +1,38 @@
+# Local builds and generated OpenFOAM links
+/.build-home/
+/bin/
+/lib/
+/logs/
+/src/OpenFOAM-10/platforms/
+/src/OpenFOAM-10/wmake/platforms/
+**/lnInclude/
+**/Make/linux*/
+**/Make/thermodynamics/
+*.o
+*.dep
+*.so
+*.log
+__pycache__/
+
+# Local reference tree and runs. Keep the source case and tests.
+/reference/
+/baseline/
+/hot/
+/hotReference/
+/test/
+/test-*/
+/production/
+/production-*/
+processor[0-9]*/
+/case/postProcessing/
+/postProcessing/
+VTKs/
+*.foam
+/case/constant/polyMesh/
+/case/log.*
+/case/[1-9]*/
+/case/0.*/
+*.tar.gz
+
+# Developer-local notes
+/PROGRESS.md

@@ -1,0 +1,2 @@
+# Preserve the source distribution's exact bytes, including OpenFOAM fields.
+* -text

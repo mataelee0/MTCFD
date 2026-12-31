@@ -1,0 +1,4 @@
+../thermodynamics/Tdb.C
+MTCFD.C
+
+EXE = $(FOAM_USER_APPBIN)/MTCFD

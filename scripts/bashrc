@@ -1,0 +1,31 @@
+# Source in Bash. Keep build-time shell options and aliases out of this shell.
+_mtCFD_activate() {
+    local base settings key value
+    base=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P) || return 1
+    [[ -x $base/bin/MTCFD ]] || { echo "Build MTCFD first" >&2; return 1; }
+    settings=$(env -i HOME="$base/.build-home" USER="$(id -un)" PATH=/usr/bin:/bin \
+        bash -c 'source "$1/scripts/env.sh"; env' bash "$base") || return 1
+    while IFS='=' read -r key value; do
+        case $key in
+            WM_*|FOAM_*|MPI_*|LD_LIBRARY_PATH) export "$key=$value" ;;
+        esac
+    done <<< "$settings"
+    export MTCFD_ROOT="$base" MTCFD_APPBIN="$base/bin" MTCFD_LIBBIN="$base/lib"
+    export MTCFD_SRC="$base/src" MTCFD_RUN="$HOME/MTCFD/run"
+
+    local version
+    version=$(awk '$1 == "MTCFD_VERSION" && $2 == ":=" {print $3; exit}' "$base/Makefile") || return 1
+    [[ -n $version ]] || { echo "Missing MTCFD_VERSION in $base/Makefile" >&2; return 1; }
+    export MTCFD_VERSION="$version"
+    export WM_PROJECT_USER_DIR="$HOME/MTCFD" FOAM_RUN="$MTCFD_RUN"
+    export FOAM_TUTORIALS="$base/tutorials"
+    [[ -d "$FOAM_TUTORIALS" ]] || export FOAM_TUTORIALS="$base/case"
+    local paths="$base/bin:$FOAM_APPBIN:$WM_PROJECT_DIR/wmake"
+    [[ $PATH == "$paths:"* ]] || export PATH="$paths:$PATH"
+}
+if _mtCFD_activate; then
+    unset -f _mtCFD_activate
+else
+    unset -f _mtCFD_activate
+    return 1
+fi

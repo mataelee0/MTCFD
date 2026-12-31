@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Limit OpenFOAM configuration to this project; no shell profile is needed.
+set -e
+mkdir -p .build-home logs
+exec env -i HOME="$PWD/.build-home" USER="$(id -un)" LOGNAME="$(id -un)" PATH=/usr/bin:/bin LANG=C.UTF-8 bash "$@"

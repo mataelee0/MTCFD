@@ -1,0 +1,36 @@
+FoamFile
+{
+    format ascii;
+    class dictionary;
+    object alloyProperties;
+}
+
+// All per-element lists follow this order.
+elements (Al Cu Mg Zn);
+latentHeatGas     (10530000 4800000 5430000 1760000); // J/kg
+vaporTemperature  (2743 2868 1383 1180);             // K
+molarMass         (0.02698 0.063546 0.024305 0.06538); // kg/mol
+density           (2380 8000 1590 6580);             // kg/m3
+substrateWeights  (0.9106 0.0123 0.0225 0.0546);     // mass fractions
+powderWeights     (0.9042 0.0161 0.0262 0.0535);
+gasMolarMass      0.039948;                           // kg/mol
+powderYmin        0;                                  // m
+powderYmax        1e-4;                               // m
+surfaceY          1e-4;                               // m, depth reference
+
+normalStabilizer  1e-8;
+initialDC         1e14;    // kg/(m3 s), before first momentum solve
+DarcyConstantlarge 1e6;    // kg/(m3 s)
+DarcyConstantsmall 1e-12;
+DarcyConstantGas   5e7;    // kg/(m3 s)
+alphaGasLow        1e-4;
+alphaGasHigh       5e-2;
+evaporationAlphaMin 0.001;
+compositionAlphaMin 0.01;
+
+thermodynamics
+{
+    type TDB;
+    database "thermodynamics/AlCuMgZn.tdb";
+    phase LIQUID;
+}
